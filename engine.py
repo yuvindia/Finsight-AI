@@ -9,7 +9,6 @@ try:
 except Exception:
     yf = None
 
-
 INJECTION_PATTERNS = [
     r"ignore\s+(all\s+)?(previous|prior|above)\s+instructions",
     r"system\s*:\s*",
@@ -89,16 +88,6 @@ SEED_KNOWLEDGE_BASE: Dict[str, List[Dict[str, Any]]] = {
             "verified": True,
             "sector": "Banking & Financials",
         },
-        {
-            "doc_id": "NEWS-MINT-HDFCBK-02",
-            "title": "Asset Quality Remains Stable Across Retail & Commercial Books",
-            "source_type": "Financial Press",
-            "timestamp": "2026-12-01T07:20:00Z",
-            "passage": "Gross and net NPA ratios remain contained within historical norms, with provisioning coverage maintained conservatively.",
-            "sentiment": 0.38,
-            "verified": True,
-            "sector": "Banking & Financials",
-        },
     ],
     "INFY.NS": [
         {
@@ -115,12 +104,11 @@ SEED_KNOWLEDGE_BASE: Dict[str, List[Dict[str, Any]]] = {
 }
 
 FALLBACK_QUOTES: Dict[str, Dict[str, Any]] = {
-    "RELIANCE.NS": {"price": 1294.50, "change_pct": 1.15, "sector": "Energy & Conglomerate", "source": "NSE Snapshot (Fallback)"},
-    "TCS.NS": {"price": 4182.00, "change_pct": 0.68, "sector": "IT Services", "source": "NSE Snapshot (Fallback)"},
-    "HDFCBANK.NS": {"price": 1768.25, "change_pct": -0.34, "sector": "Banking & Financials", "source": "NSE Snapshot (Fallback)"},
-    "INFY.NS": {"price": 1892.40, "change_pct": 0.92, "sector": "IT Services", "source": "NSE Snapshot (Fallback)"},
+    "RELIANCE.NS": {"price": 1294.50, "change_pct": 1.15, "sector": "Energy & Conglomerate", "source": "NSE Snapshot"},
+    "TCS.NS": {"price": 4182.00, "change_pct": 0.68, "sector": "IT Services", "source": "NSE Snapshot"},
+    "HDFCBANK.NS": {"price": 1768.25, "change_pct": -0.34, "sector": "Banking & Financials", "source": "NSE Snapshot"},
+    "INFY.NS": {"price": 1892.40, "change_pct": 0.92, "sector": "IT Services", "source": "NSE Snapshot"},
 }
-
 
 def sanitize_text_and_detect_manipulation(text: str, source_type: str, verified: bool) -> Dict[str, Any]:
     lowered = text.lower()
@@ -156,7 +144,6 @@ def sanitize_text_and_detect_manipulation(text: str, source_type: str, verified:
         "reasons": reasons,
     }
 
-
 def fetch_market_snapshot(symbol: str) -> Dict[str, Any]:
     sym = symbol.upper().strip()
     if not sym.endswith(".NS") and not sym.endswith(".BO"):
@@ -188,7 +175,6 @@ def fetch_market_snapshot(symbol: str) -> Dict[str, Any]:
         "sector": snap["sector"],
         "source": snap["source"],
     }
-
 
 def run_multi_agent_research(
     symbol: str,
