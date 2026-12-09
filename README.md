@@ -1,4 +1,3 @@
-# Finsight-AI
 **Built by:** Kagithoju Srisai Teja  
 **Event:** Promptwaves (jsmyn.labs)
 
