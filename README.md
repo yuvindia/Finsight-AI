@@ -28,3 +28,6 @@ Push to GitHub, import the repo in Vercel (zero config). `vercel.json` routes `/
 ## Transparency
 - The agents are deterministic, rule-based analysts over cited passages (no LLM key needed). An LLM can be added behind `agent()`.
 - This project was built with the help of an AI coding assistant (Claude by Anthropic).
+
+## Hosting note
+`index.html` includes an in-browser copy of the engine. If the Python API is unreachable (for example on a static-only host), the page runs the same pipeline locally using seeded sample prices. With the Python backend running, prices come from yfinance.
