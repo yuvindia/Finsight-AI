@@ -1,0 +1,4 @@
+*.py
+backend
+tests
+requirements.txt
